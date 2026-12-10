@@ -10,7 +10,7 @@ import java.text.DecimalFormat;
 
 @WebServlet("/calculateDiscount")
 public class DiscountServlet extends HttpServlet {
-    private static final double UNIT_PRICE = 80.00;
+    private static final double UNIT_PRICE = 14.99; // Price per copy
     
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
@@ -33,9 +33,9 @@ public class DiscountServlet extends HttpServlet {
         double totalPrice = originalPrice;
 
         // Apply discount logic
-        if (quantity >= 10) {
-            discountPercent = 10.0;
-            totalPrice = originalPrice * 0.90; // 10% discount
+        if (quantity >= 100) {
+            discountPercent = 20.0;
+            totalPrice = originalPrice * 0.80; // 20% discount
         } else if (quantity >= 5) {
             discountPercent = 5.0;
             totalPrice = originalPrice * 0.95; // 5% discount

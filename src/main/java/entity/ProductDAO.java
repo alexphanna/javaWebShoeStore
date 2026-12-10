@@ -3,7 +3,7 @@ import core.DB;
 import java.sql.*;
 import java.util.*;
 public class ProductDAO implements DAO<Product> {
-    private Product read(ResultSet rs) throws SQLException { return new Product(rs.getInt("Product_ID"), rs.getString("Product_Name"), rs.getString("Product_Description"), rs.getString("Product_Color"), rs.getDouble("Product_Size"), rs.getDouble("Product_Price")); }
+    private Product read(ResultSet rs) throws SQLException { return new Product(rs.getInt("Product_ID"), rs.getString("Product_Name"), rs.getString("Product_Description"), rs.getString("Product_System"), rs.getString("Product_Rating"), rs.getDouble("Product_Price")); }
     public Optional<Product> get(int id) {
         try (Connection c = DB.getInstance().connect(); PreparedStatement stmt = c.prepareStatement("SELECT * FROM SS_Product WHERE Product_ID = ?")) {
             stmt.setInt(1,id);
@@ -18,21 +18,21 @@ public class ProductDAO implements DAO<Product> {
         } catch (SQLException e) { throw new IllegalStateException("Database read failed",e); }
     }
     public void insert(Product value) {
-        try (Connection c = DB.getInstance().connect(); PreparedStatement stmt = c.prepareStatement("INSERT INTO SS_Product (Product_Name, Product_Description, Product_Color, Product_Size, Product_Price) VALUES (?, ?, ?, ?, ?)")) {
+        try (Connection c = DB.getInstance().connect(); PreparedStatement stmt = c.prepareStatement("INSERT INTO SS_Product (Product_Name, Product_Description, Product_System, Product_Rating, Product_Price) VALUES (?, ?, ?, ?, ?)")) {
             stmt.setString(1, value.getName());
             stmt.setString(2, value.getDescription());
-            stmt.setString(3, value.getColor());
-            stmt.setDouble(4, value.getSize());
+            stmt.setString(3, value.getSystem());
+            stmt.setString(4, value.getRating());
             stmt.setDouble(5, value.getPrice());
             stmt.executeUpdate();
         } catch (SQLException e) { throw new IllegalStateException("Database insert failed",e); }
     }
     public void update(Product value) {
-        try (Connection c = DB.getInstance().connect(); PreparedStatement stmt = c.prepareStatement("UPDATE SS_Product SET Product_Name=?, Product_Description=?, Product_Color=?, Product_Size=?, Product_Price=? WHERE Product_ID=?")) {
+        try (Connection c = DB.getInstance().connect(); PreparedStatement stmt = c.prepareStatement("UPDATE SS_Product SET Product_Name=?, Product_Description=?, Product_System=?, Product_Rating=?, Product_Price=? WHERE Product_ID=?")) {
             stmt.setString(1, value.getName());
             stmt.setString(2, value.getDescription());
-            stmt.setString(3, value.getColor());
-            stmt.setDouble(4, value.getSize());
+            stmt.setString(3, value.getSystem());
+            stmt.setString(4, value.getRating());
             stmt.setDouble(5, value.getPrice());
             stmt.setInt(6,value.getID());
             stmt.executeUpdate();
@@ -43,5 +43,5 @@ public class ProductDAO implements DAO<Product> {
             stmt.setInt(1,value.getID()); stmt.executeUpdate();
         } catch (SQLException e) { throw new IllegalStateException("Database delete failed",e); }
     }
-    public List<String> getColumnNames() { return Arrays.asList("Product_ID", "Product_Name", "Product_Description", "Product_Color", "Product_Size", "Product_Price"); }
+    public List<String> getColumnNames() { return Arrays.asList("Product_ID", "Product_Name", "Product_Description", "Product_System", "Product_Rating", "Product_Price"); }
 }

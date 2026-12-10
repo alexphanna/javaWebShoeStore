@@ -4,24 +4,24 @@ public class Product {
     private int ID;
     private String name;
     private String description;
-    private String color;
-    private double size;
+    private String system;
+    private String rating;
     private double price;
 
-    public Product(int ID, String name, String description, String color, double size, double price) {
+    public Product(int ID, String name, String description, String system, String rating, double price) {
         this.ID = ID;
         this.name = name;
         this.description = description;
-        this.color = color;
-        this.size = size;
+        this.system = system;
+        this.rating = rating;
         this.price = price;
     }
     
-    public Product(int ID, String name, String color, double size, double price) {
+    public Product(int ID, String name, String system, String rating, double price) {
         this.ID = ID;
         this.name = name;
-        this.color = color;
-        this.size = size;
+        this.system = system;
+        this.rating = rating;
         this.price = price;
     }
 
@@ -37,12 +37,12 @@ public class Product {
         return description;
     }
 
-    public String getColor() {
-        return color;
+    public String getSystem() {
+        return system;
     }
 
-    public double getSize() {
-        return size;
+    public String getRating() {
+        return rating;
     }
 
     public double getPrice() {
@@ -51,7 +51,7 @@ public class Product {
 
     @Override
     public String toString() {
-        return "Product{" + "ID=" + ID + ", name=" + name + ", description=" + description + ", color=" + color + ", size=" + size + ", price=" + price + '}';
+        return "Product{" + "ID=" + ID + ", name=" + name + ", description=" + description + ", system=" + system + ", rating=" + rating + ", price=" + price + '}';
     }   
 
     public void setName(String name) {
